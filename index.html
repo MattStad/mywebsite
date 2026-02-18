@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Matthias Stadlinger — Projekte in AI/ML, Security, Trading & Automatisierung." />
+  <meta name="theme-color" content="#0b0d10" />
+  <title>Matthias Stadlinger — Projects</title>
+
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --surface:rgba(255,255,255,0.06);
+      --surface2:rgba(255,255,255,0.04);
+      --text:rgba(255,255,255,0.92);
+      --muted:rgba(255,255,255,0.70);
+      --border:rgba(255,255,255,0.12);
+      --shadow: 0 12px 34px rgba(0,0,0,0.35);
+      --max:1060px;
+
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --accent3:#34d399;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#fafafa;
+        --surface:rgba(0,0,0,0.05);
+        --surface2:rgba(0,0,0,0.03);
+        --text:rgba(0,0,0,0.88);
+        --muted:rgba(0,0,0,0.62);
+        --border:rgba(0,0,0,0.10);
+        --shadow: 0 12px 32px rgba(0,0,0,0.12);
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      line-height:1.55;
+      background:
+        radial-gradient(1200px 600px at 18% 0%, rgba(125,211,252,0.14), transparent 60%),
+        radial-gradient(950px 540px at 85% 15%, rgba(167,139,250,0.14), transparent 55%),
+        radial-gradient(900px 520px at 60% 110%, rgba(52,211,153,0.12), transparent 55%),
+        var(--bg);
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .top{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (prefers-color-scheme: light){
+      .top{ background: linear-gradient(180deg, rgba(255,255,255,0.70), rgba(255,255,255,0)); }
+    }
+
+    .top-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-family:var(--mono);
+      font-size:12px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .badge{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg,var(--accent3),var(--accent2));
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.12);
+    }
+
+    nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .navlink{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      padding:6px 10px;
+      border:1px solid transparent;
+      border-radius:999px;
+    }
+    .navlink:hover{
+      text-decoration:none;
+      border-color: rgba(125,211,252,0.22);
+      background: rgba(125,211,252,0.08);
+      color: var(--text);
+    }
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:36px 18px 70px;
+    }
+
+    .hero{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+      margin-bottom: 14px;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-40px -120px auto auto;
+      width:320px;
+      height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(125,211,252,0.28), transparent 55%),
+                  radial-gradient(circle at 70% 60%, rgba(167,139,250,0.22), transparent 55%),
+                  radial-gradient(circle at 40% 80%, rgba(52,211,153,0.18), transparent 55%);
+      pointer-events:none;
+      opacity:0.85;
+      transform: rotate(8deg);
+    }
+
+    h1{ margin:0 0 6px; font-size:28px; letter-spacing:-0.02em; }
+    .tagline{ margin:0 0 12px; color:var(--muted); max-width: 78ch; }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 8px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size:12px;
+      text-decoration:none;
+    }
+    .btn:hover{
+      text-decoration:none;
+      border-color: rgba(125,211,252,0.28);
+      background: rgba(125,211,252,0.10);
+    }
+    .btn.primary{
+      border-color: rgba(125,211,252,0.38);
+      background: linear-gradient(135deg, rgba(125,211,252,0.16), rgba(167,139,250,0.10));
+    }
+
+    .section-title{
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .project-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px){
+      .project-grid{ grid-template-columns: 1fr 1fr; }
+      .project-grid .featured{ grid-column: 1 / -1; }
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      border-radius:16px;
+      padding:14px;
+    }
+    .card h3{ margin:0 0 6px; font-size:15px; letter-spacing:-0.01em; }
+    .meta{ margin:0 0 10px; color:var(--muted); font-family:var(--mono); font-size:12px; }
+
+    .bullets{
+      margin:10px 0 12px;
+      padding-left:18px;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .bullets li{ margin:6px 0; }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:12px;
+    }
+    .tag{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      border:1px solid rgba(255,255,255,0.12);
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .project-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .statement{
+      border:1px solid rgba(125,211,252,0.22);
+      background: linear-gradient(135deg, rgba(125,211,252,0.12), rgba(167,139,250,0.08));
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .statement h2{
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .statement p{ margin:0; color:var(--muted); max-width: 90ch; }
+
+    .mono { font-family: var(--mono); }
+
+    footer{
+      margin-top:18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-family:var(--mono);
+      font-size:12px;
+    }
+
+    @media (max-width: 420px){
+      .btn{ width:100%; justify-content:center; }
+      nav{ width:100%; }
+      .navlink{ flex: 1 1 auto; text-align:center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="badge" aria-hidden="true"></span>
+        <span>matsta.at</span>
+      </div>
+      <nav aria-label="Seiten-Navigation">
+        <a class="navlink" href="#projects">Projekte</a>
+        <a class="navlink" href="#values">Wofür ich stehe</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>Matthias Stadlinger</h1>
+      <p class="tagline">
+        Doppelstudium an der TU Wien (Informatik &amp; Wirtschaftsinformatik). Mein Fokus: Projekte, die
+        <span class="mono">AI/ML</span>, <span class="mono">Security</span>, <span class="mono">Data</span> und
+        <span class="mono">Automation</span> praktisch zusammenbringen mit sauberer Architektur und gscheitem Output.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">↓ Projekte ansehen</a>
+        <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" href="mailto:e12428713@student.tuwien.ac.at">Kontakt</a>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2 class="section-title">Projekte</h2>
+
+      <div class="project-grid">
+        <article class="card featured">
+          <h3>AlpineEdge – Multi-Agent ATX Trading Brain</h3>
+          <p class="meta">Februar 2026 · Trading/AI-System · ATX</p>
+          <ul class="bullets">
+            <li>Vollautomatisierte ATX-Strategie: technische Signale + systematische News-Analyse (RSS, yfinance, IR-PDF-Scraping, SQLite-News-DB).</li>
+            <li>LLM-Swarm-Framework (Groq, Gemini, Ollama): pro Titel BUY/HOLD/SELL-Votes inkl. Positionsgrößen → Konsensus-Logik → Decisions.</li>
+            <li>News-Classifier: Ticker-Mapping &amp; Relevanz-Scoring (0–10) für „high-impact“ Events (weniger Noise &amp; Token-Usage).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">LLM Swarm</span><span class="tag">News Pipeline</span><span class="tag">Quant</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://github.com/MattStad/AlpineEdge" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Forschungsprojekt: Mikrostruktur-Analyse von Token-Launches</h3>
+          <p class="meta">Herbst 2025 · Research · On-Chain Microstructure</p>
+          <ul class="bullets">
+            <li>Quantitative Analyse von Handelsdynamiken bei neu gelisteten On-Chain-Assets.</li>
+            <li>Momentum- &amp; Liquiditätsindikatoren aus Transaktionsgeschwindigkeit und Wallet-Interaktionen.</li>
+            <li>Adaptives Risiko-/Kapitalmanagement; Evaluation von Transaktionskosten &amp; MEV.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Research</span><span class="tag">On-Chain Data</span><span class="tag">Risk</span><span class="tag">Microstructure</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://github.com/MattStad/Token-Mikrostruktur-Analyse" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>SkyHacker – Algorithmic Password Strength Analyzer</h3>
+          <p class="meta">Jänner 2026 · Web App · Security/Usability</p>
+          <ul class="bullets">
+            <li>Clientseitiges Tool zur Berechnung von Passwortentropie und modellbasierter Crack-Time-Schätzung.</li>
+            <li>Abstraktion realer Angriffsszenarien &amp; iterative UX-Optimierung auf Basis Nutzerfeedback.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Security</span><span class="tag">Web</span><span class="tag">Modeling</span><span class="tag">UX</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://swaglix05.github.io/skyhacker/" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kobayashi Maru – Cybersecurity CTF-Lab (Diplomarbeit)</h3>
+          <p class="meta">2023–2024 · HTL Rennweg · CTF / Web / Infra</p>
+          <ul class="bullets">
+            <li>CTF-Lernumgebung mit Übungen aus mehreren Security-Bereichen und Plattform für Flag-Eingabe &amp; Punktewertung.</li>
+            <li>Dokumentation &amp; Architektur im Diplomarbeitsbuch.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">CTF</span><span class="tag">Security</span><span class="tag">Web</span><span class="tag">Infra</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="Kobayashi_Maru_Diplomarbeitsbuch.pdf" target="_blank" rel="noreferrer">Diplomarbeitsbuch (PDF)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Daily Recap – Habit Tracker (Mobile App)</h3>
+          <p class="meta">Mobile App · Produktivität / Habit Formation</p>
+          <ul class="bullets">
+            <li>Minimalistischer Habit-Tracker mit Daily-Recap Flow, Streak-Logik und Progress-Ansicht.</li>
+            <li>Offline-first Speicherung + optionaler Export/Backup.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Mobile</span><span class="tag">UX</span><span class="tag">Offline-first</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://github.com/MattStad/DailyRecap" target="_blank" rel="noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Aleks – Privacy-first Sprachassistent</h3>
+          <p class="meta">Open Source · Local-first · Voice/Automation</p>
+          <ul class="bullets">
+            <li>Lokaler Sprachassistent mit Fokus auf Datenschutz (local-first), Automations-Workflows und nachvollziehbarem Stack.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Privacy</span><span class="tag">Local-first</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://github.com/" target="_blank" rel="noreferrer">GitHub leider privat</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="values" class="statement">
+      <h2>Wofür ich stehe</h2>
+      <p>
+        <strong>Lebensziel:</strong> sorgenlos auf einer Insel Piña Coladas trinken.<br/>
+        <strong>Woran ich gerade arbeite:</strong> Versuche meinen Workflow mit Openclaw zu verbessern.<br/>
+        <strong>Woran ich gerade denke:</strong> <span id="random-thought" class="mono"></span>
+      </p>
+
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn" href="mailto:e12428713@student.tuwien.ac.at">e12428713@student.tuwien.ac.at</a>
+        <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">github.com/MattStad</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Matthias Stadlinger</div>
+      <div>Projects-first.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Random thought on each page load
+    const thoughts = [
+      "Wie cool eigentlich die Zahl 73 ist.",
+      "Was zuerst kam: die Schildkröte oder das Ei?",
+      "Was ein Toaster über einen denkt, wenn man den Toast verbrennt.",
+      "Warum mein Code nur dann funktioniert, wenn niemand zuschaut.",
+      "Wie viele Tabs ein Browser ertragen kann, bevor er ‘Burnout’ bekommt.",
+      "Ob der Markt mich absichtlich immer genau am Stop-Loss abholt.",
+      "Warum 'kurz' in Projekten immer länger dauert als 'lang'.",
+      "Dass ‘risk management’ oft nur ‘cope management’ ist.",
+      "Ob ich produktiv bin oder nur sehr effizient prokrastiniere.",
+      "Dass 0 und 1 eigentlich die besten Freunde sind.",
+      "Ob man Schlaf auch kompilieren kann."
+    ];
+
+    const picked = thoughts[Math.floor(Math.random() * thoughts.length)];
+    document.getElementById("random-thought").textContent = picked;
+  </script>
+</body>
+</html>
