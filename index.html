@@ -286,7 +286,7 @@
       </div>
       <nav aria-label="Seiten-Navigation">
         <a class="navlink" href="#projects">Projekte</a>
-        <a class="navlink" href="#values">Wofür ich stehe</a>
+        <a class="navlink" href="#values">Über mich</a>
       </nav>
     </div>
   </div>
@@ -295,9 +295,8 @@
     <header class="hero">
       <h1>Matthias Stadlinger</h1>
       <p class="tagline">
-        Doppelstudium an der TU Wien (Informatik &amp; Wirtschaftsinformatik). Mein Fokus: Projekte, die
-        <span class="mono">AI/ML</span>, <span class="mono">Security</span>, <span class="mono">Data</span> und
-        <span class="mono">Automation</span> praktisch zusammenbringen mit sauberer Architektur und gscheitem Output.
+        Ich studiere Informatik und Wirtschaftsinformatik an der TU Wien und entwickle Software an der Schnittstelle von
+        künstlicher Intelligenz, IT-Sicherheit und Automatisierung.
       </p>
       <div class="actions">
         <a class="btn primary" href="#projects">↓ Projekte ansehen</a>
@@ -377,11 +376,11 @@
     </section>
 
     <section id="values" class="statement">
-      <h2>Wofür ich stehe</h2>
+      <h2>Über mich</h2>
       <p>
-        <strong>Lebensziel:</strong> sorgenlos auf einer Insel Piña Coladas trinken.<br/>
-        <strong>Woran ich gerade arbeite:</strong> Versuche meinen Workflow mit Openclaw zu verbessern.<br/>
-        <strong>Woran ich gerade denke:</strong> <span id="random-thought" class="mono"></span>
+        Schon an der HTL Rennweg habe ich mich mit IT-Sicherheit beschäftigt und in meiner Diplomarbeit eine Lernumgebung
+        für Cybersecurity mitentwickelt. Heute verbinde ich im Doppelstudium an der TU Wien Technik und Wirtschaft.
+        In eigenen Projekten und im Team, etwa bei Hackathons, setze ich Ideen in Anwendungen um, die man direkt ausprobieren kann.
       </p>
 
       <div class="actions" style="margin-top:12px;">
@@ -400,23 +399,6 @@
     // Footer year
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Random thought on each page load
-    const thoughts = [
-      "Wie cool eigentlich die Zahl 73 ist.",
-      "Was zuerst kam: die Schildkröte oder das Ei?",
-      "Was ein Toaster über einen denkt, wenn man den Toast verbrennt.",
-      "Warum mein Code nur dann funktioniert, wenn niemand zuschaut.",
-      "Wie viele Tabs ein Browser ertragen kann, bevor er ‘Burnout’ bekommt.",
-      "Ob der Markt mich absichtlich immer genau am Stop-Loss abholt.",
-      "Warum 'kurz' in Projekten immer länger dauert als 'lang'.",
-      "Dass ‘risk management’ oft nur ‘cope management’ ist.",
-      "Ob ich produktiv bin oder nur sehr effizient prokrastiniere.",
-      "Dass 0 und 1 eigentlich die besten Freunde sind.",
-      "Ob man Schlaf auch kompilieren kann."
-    ];
-
-    const picked = thoughts[Math.floor(Math.random() * thoughts.length)];
-    document.getElementById("random-thought").textContent = picked;
   </script>
 </body>
 </html>
