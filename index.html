@@ -3,13 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Matthias Stadlinger — Projekte in AI/ML, Security & Automatisierung." />
+  <meta name="description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Fünf Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
+  <link rel="canonical" href="https://matsta.at/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  <meta property="og:url" content="https://matsta.at/" />
+  <meta property="og:title" content="Matthias Stadlinger — Projekte" />
+  <meta property="og:description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Fünf Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
+  <meta property="og:image" content="https://matsta.at/vorschau.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Matthias Stadlinger, Informatik und Wirtschaftsinformatik, TU Wien" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <title>Matthias Stadlinger — Projekte</title>
+  <title>Matthias Stadlinger — Informatik &amp; Projekte (TU Wien)</title>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Matthias Stadlinger","url":"https://matsta.at/","sameAs":["https://github.com/MattStad"],"affiliation":{"@type":"CollegeOrUniversity","name":"TU Wien"}}
+  </script>
 
   <style>
     :root{
@@ -282,18 +297,33 @@
     .tag{ font-size:12px; }
     .meta a{ text-decoration:underline; text-underline-offset:3px; }
     .btn{ min-height:44px; }
-    section[id]{ scroll-margin-top:84px; }
+    section[id], article[id]{ scroll-margin-top:84px; }
+    .skip{ position:absolute; left:-9999px; }
+    .skip:focus{ position:static; display:inline-block; padding:12px 18px; }
+    .brand{ min-height:44px; }
+    .tagline a{ text-decoration:underline; text-underline-offset:3px; }
+    .featured{ border-color:rgba(125,211,252,0.38); }
+    .featured .bullets{ max-width:88ch; }
+    .top{ background:rgba(11,13,16,0.80); }
+    .card{ display:flex; flex-direction:column; }
+    .card .meta{ margin-bottom:0; }
+    .card .bullets{ margin-bottom:14px; }
+    .card .tags{ margin-top:auto; }
+    .hero > *{ position:relative; z-index:1; }
+    footer a{ display:inline-flex; align-items:center; min-height:44px; }
     a:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
     @media (prefers-color-scheme: light){
       .btn{ border-color:rgba(0,0,0,0.35); background:rgba(255,255,255,0.6); }
       .btn.primary{ border-color:rgba(3,105,161,0.6); }
       .tag{ border-color:rgba(0,0,0,0.18); }
-      .top{ border-bottom-color:var(--border); }
+      .top{ background:rgba(250,250,250,0.85); border-bottom-color:var(--border); }
     }
     @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
 
     @media (max-width: 420px){
-      section[id]{ scroll-margin-top:120px; }
+      .top{ position:static; }
+      section[id], article[id]{ scroll-margin-top:16px; }
+      .hero::after{ opacity:0.5; }
       .btn{ width:100%; justify-content:center; }
       nav{ width:100%; }
       .navlink{ flex: 1 1 auto; text-align:center; }
@@ -301,16 +331,18 @@
   </style>
 </head>
 
-<body>
+<body id="top">
+  <a class="skip" href="#projects">Direkt zu den Projekten</a>
   <div class="top">
     <div class="top-inner">
-      <div class="brand">
+      <a class="brand" href="#top">
         <span class="badge" aria-hidden="true"></span>
         <span>matsta.at</span>
-      </div>
+      </a>
       <nav aria-label="Seiten-Navigation">
         <a class="navlink" href="#projects">Projekte</a>
         <a class="navlink" href="#values">Über mich</a>
+        <a class="navlink" href="#contact">Kontakt</a>
       </nav>
     </div>
   </div>
@@ -319,13 +351,14 @@
     <header class="hero">
       <h1>Matthias Stadlinger</h1>
       <p class="tagline">
-        Ich studiere Informatik und Wirtschaftsinformatik an der TU Wien und entwickle Software an der Schnittstelle von
-        künstlicher Intelligenz, IT-Sicherheit und Automatisierung.
+        Ich studiere Informatik und Wirtschaftsinformatik an der TU Wien und entwickle Web-Anwendungen. Den
+        <a href="#depotanalyzer">DepotAnalyzer</a> habe ich vollständig selbst umgesetzt, vom Datei-Import bis zur
+        Monte-Carlo-Simulation. Mit Night Desk gewann unser Zweierteam die Mazed Challenge beim Grok Build Hackathon Vienna.
       </p>
       <div class="actions">
         <a class="btn primary" href="#projects">↓ Projekte ansehen</a>
         <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="btn" href="mailto:e12428713@student.tuwien.ac.at">Kontakt</a>
+        <a class="btn" href="#contact">Kontakt</a>
       </div>
     </header>
 
@@ -336,80 +369,81 @@
       <div class="project-grid">
         <article class="card featured">
           <h3>Night Desk – KI-Notdienst für Hausverwaltungen</h3>
-          <p class="meta">Dezember 2026 · <a href="https://www.cursoraustria.com/results" target="_blank" rel="noreferrer">Gewinner der Mazed Challenge, Grok Build Hackathon Vienna</a> · Taschler Labs</p>
+          <p class="meta">Dezember 2026 · <a href="https://www.cursoraustria.com/results" target="_blank" rel="noreferrer">Gewinner der Mazed Challenge, Grok Build Hackathon Vienna</a> · Team Taschler Labs</p>
           <ul class="bullets">
-            <li>KI-Agent, der außerhalb der Bürozeiten den Notruf von Mietern per Videoanruf annimmt, den Schaden über die Kamera erkennt und den Installateur anruft.</li>
-            <li><strong>Mein Beitrag:</strong> Demo, Tests und Networking. Entwickelt hat den Prototyp Nikolas Taschler.</li>
-            <li>Entwürfe für die E-Mail an den Eigentümer und die Schadensmeldung liegen am Morgen bereit. Die Hausverwaltung muss sie nur noch freigeben. Alle Personen und Fälle sind Beispieldaten.</li>
+            <li>Ein KI-Agent nimmt nachts den Notruf von Mietern per Videoanruf an, erkennt den Schaden über die Kamera und ruft den Installateur an. Am Morgen gibt die Hausverwaltung nur noch die fertigen Unterlagen frei.</li>
+            <li><strong>Mein Beitrag:</strong> Demo, Tests und Networking im Zweierteam. Entwickelt hat den Prototyp Nikolas Taschler. Die Demo verwendet Beispieldaten.</li>
           </ul>
           <div class="tags">
             <span class="tag">AI Agents</span><span class="tag">Voice</span><span class="tag">Video</span><span class="tag">Node.js</span><span class="tag">Hackathon</span>
           </div>
           <div class="project-actions">
-            <a class="btn primary" href="https://nightdesk.taschler.net" target="_blank" rel="noreferrer">Website &amp; Demo</a>
-            <a class="btn" href="https://github.com/taschlerlabs/night-desk" target="_blank" rel="noreferrer">Code auf GitHub</a>
+            <a class="btn primary" href="https://nightdesk.taschler.net" target="_blank" rel="noreferrer" aria-label="Website &amp; Demo: Night Desk">Website &amp; Demo</a>
+            <a class="btn" href="https://github.com/taschlerlabs/night-desk" target="_blank" rel="noreferrer" aria-label="Code auf GitHub: Night Desk">Code auf GitHub</a>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" id="depotanalyzer">
           <h3>DepotAnalyzer – Wertpapierdepots durchleuchten</h3>
           <p class="meta">Juni 2026 · Web-App · Finanzdaten</p>
           <ul class="bullets">
             <li>Zeigt nach dem Import einer Depotdatei, welche Aktien in den ETFs stecken, wo sich Fonds überschneiden und wie sich das Geld auf Regionen und Branchen verteilt.</li>
-            <li>Dazu Aktienkennzahlen, Wirtschaftsdaten und eine Monte-Carlo-Simulation. Die Depotdatei wird nur im Browser verarbeitet, ohne Anmeldung.</li>
+            <li><strong>Mein Beitrag:</strong> Vollständig selbst umgesetzt, in JavaScript ohne Framework: Datei-Import, Analyse der ETF-Überschneidungen und Monte-Carlo-Simulation.</li>
+            <li>Die Depotdatei wird nur im Browser verarbeitet, ohne Anmeldung.</li>
           </ul>
           <div class="tags">
             <span class="tag">JavaScript</span><span class="tag">Chart.js</span><span class="tag">Finance</span><span class="tag">Privacy</span>
           </div>
           <div class="project-actions">
-            <a class="btn primary" href="https://mattstad.github.io/DepotAnalyzer/" target="_blank" rel="noreferrer">Live Demo</a>
-            <a class="btn" href="https://github.com/MattStad/DepotAnalyzer" target="_blank" rel="noreferrer">Code auf GitHub</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>SkyHacker – Passwortstärke prüfen</h3>
-          <p class="meta">Jänner 2026 · Web-App · IT-Sicherheit</p>
-          <ul class="bullets">
-            <li>Berechnet die Stärke eines Passworts direkt im Browser und schätzt, wie lange verschiedene Angriffe dauern würden.</li>
-            <li>Die Schätzung beruht auf Modellen realer Angriffe. Die Bedienung wurde anhand von Nutzerfeedback verbessert.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Security</span><span class="tag">Web</span><span class="tag">Modeling</span><span class="tag">UX</span>
-          </div>
-          <div class="project-actions">
-            <a class="btn primary" href="https://swaglix05.github.io/skyhacker/" target="_blank" rel="noreferrer">Live Demo</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Kobayashi Maru – Lernlabor für IT-Sicherheit (Diplomarbeit)</h3>
-          <p class="meta">2023–2024 · HTL Rennweg · Capture the Flag</p>
-          <ul class="bullets">
-            <li>Praktische Übungen aus mehreren Bereichen der IT-Sicherheit. Wer eine Aufgabe löst, gibt den gefundenen Code auf der Plattform ein und sammelt Punkte.</li>
-            <li>Aufbau und Umsetzung sind im Diplomarbeitsbuch dokumentiert.</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">CTF</span><span class="tag">Security</span><span class="tag">Web</span><span class="tag">Infra</span>
-          </div>
-          <div class="project-actions">
-            <a class="btn primary" href="Kobayashi_Maru_Diplomarbeitsbuch.pdf" target="_blank" rel="noreferrer">Diplomarbeitsbuch (PDF, 7,6 MB)</a>
+            <a class="btn primary" href="https://mattstad.github.io/DepotAnalyzer/" target="_blank" rel="noreferrer" aria-label="Live Demo: DepotAnalyzer">Live Demo</a>
+            <a class="btn" href="https://github.com/MattStad/DepotAnalyzer" target="_blank" rel="noreferrer" aria-label="Code auf GitHub: DepotAnalyzer">Code auf GitHub</a>
           </div>
         </article>
 
         <article class="card">
           <h3>Daily Recap – Gewohnheiten im Blick</h3>
-          <p class="meta">App fürs Handy · installierbar</p>
+          <p class="meta">Februar 2026 · App fürs Handy, installierbar</p>
           <ul class="bullets">
-            <li>Täglich kurz festhalten, welche Gewohnheiten man eingehalten hat, und den Fortschritt in Serien und Statistiken sehen.</li>
-            <li>Funktioniert offline. Die Daten bleiben auf dem Gerät und lassen sich exportieren.</li>
+            <li>Täglich kurz festhalten, welche Gewohnheiten man eingehalten hat, und den Fortschritt in Serien und Statistiken sehen. Funktioniert offline, die Daten bleiben auf dem Gerät.</li>
+            <li><strong>Mein Beitrag:</strong> Eigenes Projekt, mit KI-Werkzeugen in React und TypeScript umgesetzt.</li>
           </ul>
           <div class="tags">
-            <span class="tag">Mobile</span><span class="tag">UX</span><span class="tag">Offline-first</span>
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Offline-first</span>
           </div>
           <div class="project-actions">
-            <a class="btn primary" href="https://daily-recap-app-9380c071.vercel.app" target="_blank" rel="noreferrer">App öffnen</a>
-            <a class="btn" href="https://github.com/MattStad/DailyRecap" target="_blank" rel="noreferrer">Code auf GitHub</a>
+            <a class="btn primary" href="https://daily-recap-app-9380c071.vercel.app" target="_blank" rel="noreferrer" aria-label="App öffnen: Daily Recap">App öffnen</a>
+            <a class="btn" href="https://github.com/MattStad/DailyRecap" target="_blank" rel="noreferrer" aria-label="Code auf GitHub: Daily Recap">Code auf GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>SkyHacker – Wie schnell ist ein Passwort geknackt?</h3>
+          <p class="meta">Dezember 2025 – Jänner 2026 · Web-App</p>
+          <ul class="bullets">
+            <li>Schätzt anhand von Zeichenvorrat, Passwortlänge und Rechenleistung, wie lange systematisches Ausprobieren dauern würde. Alles läuft im Browser.</li>
+            <li><strong>Mein Beitrag:</strong> Berechnung der Knackzeit. Teamprojekt.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Security</span><span class="tag">JavaScript</span><span class="tag">Modeling</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://swaglix05.github.io/skyhacker/" target="_blank" rel="noreferrer" aria-label="Live Demo: SkyHacker">Live Demo</a>
+            <a class="btn" href="https://github.com/Swaglix05/skyhacker" target="_blank" rel="noreferrer" aria-label="Code auf GitHub: SkyHacker">Code auf GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kobayashi Maru – Lernlabor für IT-Sicherheit (Diplomarbeit)</h3>
+          <p class="meta">2023–2024 · HTL Rennweg</p>
+          <ul class="bullets">
+            <li>Praktische Übungen aus mehreren Bereichen der IT-Sicherheit. Wer eine Aufgabe löst, gibt den gefundenen Code auf der Plattform ein und sammelt Punkte.</li>
+            <li><strong>Mein Beitrag:</strong> Übungen zu VLAN-Hopping, Steganographie, Man in the Middle, BGP-Hijacking und Pass the Hash. Team aus vier Personen.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Netzwerke</span><span class="tag">Security</span><span class="tag">Capture the Flag</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="Kobayashi_Maru_Diplomarbeitsbuch.pdf" target="_blank" rel="noreferrer">Diplomarbeitsbuch (PDF, 7,6 MB)</a>
           </div>
         </article>
 
@@ -419,13 +453,17 @@
     <section id="values" class="statement">
       <h2>Über mich</h2>
       <p>
-        Schon an der HTL Rennweg habe ich mich mit IT-Sicherheit beschäftigt und in meiner Diplomarbeit eine Lernumgebung
-        für Cybersecurity mitentwickelt. Heute verbinde ich im Doppelstudium an der TU Wien Technik und Wirtschaft.
-        In eigenen Projekten und im Team, etwa bei Hackathons, setze ich Ideen in Anwendungen um, die man direkt ausprobieren kann.
+        An der HTL Rennweg habe ich Sicherheitsübungen für ein gemeinsames Lernlabor entwickelt. Heute verbinde ich im
+        Doppelstudium an der TU Wien Informatik und Wirtschaft, etwa bei der Analyse von Wertpapierdepots.
       </p>
+    </section>
+
+    <section id="contact" class="statement">
+      <h2>Kontakt</h2>
+      <p>Fragen zu einem Projekt oder Interesse an einer Zusammenarbeit? Ich freue mich über eine Nachricht.</p>
 
       <div class="actions" style="margin-top:12px;">
-        <a class="btn" href="mailto:e12428713@student.tuwien.ac.at">e12428713@student.tuwien.ac.at</a>
+        <a class="btn primary" href="mailto:e12428713@student.tuwien.ac.at">e12428713@student.tuwien.ac.at</a>
         <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">github.com/MattStad</a>
       </div>
     </section>
@@ -434,7 +472,7 @@
 
     <footer>
       <div>© <span id="year">2026</span> Matthias Stadlinger</div>
-      <div>Projekte im Fokus.</div>
+      <a href="#top">↑ Nach oben</a>
     </footer>
   </div>
 
