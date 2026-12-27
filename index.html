@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Fünf Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
+  <meta name="description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Sechs Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
   <link rel="canonical" href="https://matsta.at/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="de_AT" />
   <meta property="og:url" content="https://matsta.at/" />
   <meta property="og:title" content="Matthias Stadlinger — Projekte" />
-  <meta property="og:description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Fünf Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
+  <meta property="og:description" content="Matthias Stadlinger studiert Informatik und Wirtschaftsinformatik an der TU Wien. Sechs Projekte aus Webentwicklung, Finanzdaten, KI und IT-Sicherheit." />
   <meta property="og:image" content="https://matsta.at/vorschau.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -217,6 +217,7 @@
     @media (min-width: 820px){
       .project-grid{ grid-template-columns: 1fr 1fr; }
       .project-grid .featured{ grid-column: 1 / -1; }
+      .project-grid .card:last-child:nth-child(even){ grid-column: 1 / -1; }
     }
 
     .card{
@@ -381,6 +382,22 @@
           <div class="project-actions">
             <a class="btn primary" href="https://nightdesk.taschler.net" target="_blank" rel="noreferrer" aria-label="Website &amp; Demo: Night Desk">Website &amp; Demo</a>
             <a class="btn" href="https://github.com/taschlerlabs/night-desk" target="_blank" rel="noreferrer" aria-label="Code auf GitHub: Night Desk">Code auf GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" id="edelbrand">
+          <h3>Stadlinger Edelbrände – Online-Shop für den Familienbetrieb</h3>
+          <p class="meta">Dezember 2026 · Online-Shop · im Einsatz</p>
+          <ul class="bullets">
+            <li>Edelbrände aus dem Obstgarten der Familie online bestellen, einzeln oder als Geschenk-Set. Bestellung und Bestätigung laufen automatisch per E-Mail, bezahlt wird per Überweisung.</li>
+            <li><strong>Mein Beitrag:</strong> Den Shop mit KI-Werkzeugen für meine Familie umgesetzt. Python erzeugt die Website, JavaScript steuert Warenkorb und Bestellung.</li>
+            <li>Der Server berechnet alle Preise neu, eine Datenbank braucht der Shop nicht.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Cloudflare</span><span class="tag">E-Commerce</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://stadlinger-edelbrand.at/" target="_blank" rel="noreferrer" aria-label="Zum Shop: Stadlinger Edelbrände">Zum Shop</a>
           </div>
         </article>
 
