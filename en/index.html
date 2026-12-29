@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Matthias Stadlinger studies Computer Science and Business Informatics at TU Wien, Vienna. Six projects in web development, financial data, AI and IT security." />
+  <link rel="canonical" href="https://matsta.at/en/" />
+  <link rel="alternate" hreflang="de" href="https://matsta.at/" />
+  <link rel="alternate" hreflang="en" href="https://matsta.at/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://matsta.at/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="de_AT" />
+  <meta property="og:url" content="https://matsta.at/en/" />
+  <meta property="og:title" content="Matthias Stadlinger — Projects" />
+  <meta property="og:description" content="Matthias Stadlinger studies Computer Science and Business Informatics at TU Wien, Vienna. Six projects in web development, financial data, AI and IT security." />
+  <meta property="og:image" content="https://matsta.at/en/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Matthias Stadlinger, Computer Science and Business Informatics, TU Wien" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Matthias Stadlinger — Computer Science &amp; Projects (TU Wien)</title>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Matthias Stadlinger","url":"https://matsta.at/","sameAs":["https://github.com/MattStad","https://www.linkedin.com/in/matthias-stadlinger-8b1aba230/"],"affiliation":{"@type":"CollegeOrUniversity","name":"TU Wien"}}
+  </script>
+
+  <style>
+    :root{
+      --bg:#0b0d10;
+      --surface:rgba(255,255,255,0.06);
+      --surface2:rgba(255,255,255,0.04);
+      --text:rgba(255,255,255,0.92);
+      --muted:rgba(255,255,255,0.70);
+      --border:rgba(255,255,255,0.12);
+      --shadow: 0 12px 34px rgba(0,0,0,0.35);
+      --max:1060px;
+
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --accent3:#34d399;
+
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#fafafa;
+        --surface:rgba(0,0,0,0.05);
+        --surface2:rgba(0,0,0,0.03);
+        --text:rgba(0,0,0,0.88);
+        --muted:rgba(0,0,0,0.70);
+        --border:rgba(0,0,0,0.10);
+        --shadow: 0 12px 32px rgba(0,0,0,0.12);
+      }
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:var(--sans);
+      color:var(--text);
+      line-height:1.55;
+      background:
+        radial-gradient(1200px 600px at 18% 0%, rgba(125,211,252,0.14), transparent 60%),
+        radial-gradient(950px 540px at 85% 15%, rgba(167,139,250,0.14), transparent 55%),
+        radial-gradient(900px 520px at 60% 110%, rgba(52,211,153,0.12), transparent 55%),
+        var(--bg);
+      background-repeat:no-repeat;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .top{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.28), rgba(0,0,0,0));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    @media (prefers-color-scheme: light){
+      .top{ background: linear-gradient(180deg, rgba(255,255,255,0.70), rgba(255,255,255,0)); }
+    }
+
+    .top-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-family:var(--mono);
+      font-size:12px;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .badge{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg,var(--accent3),var(--accent2));
+      box-shadow: 0 0 0 3px rgba(52,211,153,0.12);
+    }
+
+    nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .navlink{
+      font-family:var(--mono);
+      font-size:12px;
+      color:var(--muted);
+      padding:6px 10px;
+      border:1px solid transparent;
+      border-radius:999px;
+    }
+    .navlink:hover{
+      text-decoration:none;
+      border-color: rgba(125,211,252,0.22);
+      background: rgba(125,211,252,0.08);
+      color: var(--text);
+    }
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:36px 18px 70px;
+    }
+
+    .hero{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+      margin-bottom: 14px;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-40px -120px auto auto;
+      width:320px;
+      height:220px;
+      background: radial-gradient(circle at 30% 30%, rgba(125,211,252,0.28), transparent 55%),
+                  radial-gradient(circle at 70% 60%, rgba(167,139,250,0.22), transparent 55%),
+                  radial-gradient(circle at 40% 80%, rgba(52,211,153,0.18), transparent 55%);
+      pointer-events:none;
+      opacity:0.85;
+      transform: rotate(8deg);
+      border-radius:50%;
+      filter: blur(24px);
+    }
+
+    h1{ margin:0 0 6px; font-size:28px; letter-spacing:-0.02em; }
+    .tagline{ margin:0 0 12px; color:var(--muted); max-width: 78ch; }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 8px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size:12px;
+      text-decoration:none;
+    }
+    .btn:hover{
+      text-decoration:none;
+      border-color: rgba(125,211,252,0.28);
+      background: rgba(125,211,252,0.10);
+    }
+    .btn.primary{
+      border-color: rgba(125,211,252,0.38);
+      background: linear-gradient(135deg, rgba(125,211,252,0.16), rgba(167,139,250,0.10));
+    }
+
+    .section-title{
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .project-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px){
+      .project-grid{ grid-template-columns: 1fr 1fr; }
+      .project-grid .featured{ grid-column: 1 / -1; }
+      .project-grid .card:last-child:nth-child(even){ grid-column: 1 / -1; }
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      border-radius:16px;
+      padding:14px;
+    }
+    .card h3{ margin:0 0 6px; font-size:15px; letter-spacing:-0.01em; }
+    .meta{ margin:0 0 10px; color:var(--muted); font-family:var(--mono); font-size:12px; }
+
+    .bullets{
+      margin:10px 0 12px;
+      padding-left:18px;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .bullets li{ margin:6px 0; }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      margin-top:12px;
+    }
+    .tag{
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      border:1px solid rgba(255,255,255,0.12);
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .project-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .statement{
+      border:1px solid rgba(125,211,252,0.22);
+      background: linear-gradient(135deg, rgba(125,211,252,0.12), rgba(167,139,250,0.08));
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    .statement h2{
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-family: var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .statement p{ margin:0; color:var(--muted); max-width: 90ch; }
+
+    .mono { font-family: var(--mono); }
+
+    footer{
+      margin-top:18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-family:var(--mono);
+      font-size:12px;
+    }
+
+    /* Lesbarkeit und Bedienung */
+    .card h3{ font-size:17px; }
+    .bullets{ font-size:15px; }
+    .meta, .btn, .navlink{ font-size:13.5px; }
+    .tag{ font-size:12px; }
+    .meta a{ text-decoration:underline; text-underline-offset:3px; }
+    .btn{ min-height:44px; }
+    section[id], article[id]{ scroll-margin-top:84px; }
+    .skip{ position:absolute; left:-9999px; }
+    .skip:focus{ position:static; display:inline-block; padding:12px 18px; }
+    .brand{ min-height:44px; }
+    .tagline a{ text-decoration:underline; text-underline-offset:3px; }
+    .featured{ border-color:rgba(125,211,252,0.38); }
+    .featured .bullets{ max-width:88ch; }
+    .top{ background:rgba(11,13,16,0.80); }
+    .card{ display:flex; flex-direction:column; }
+    .card .meta{ margin-bottom:0; }
+    .card .bullets{ margin-bottom:14px; }
+    .card .tags{ margin-top:auto; }
+    .hero > *{ position:relative; z-index:1; }
+    footer a{ display:inline-flex; align-items:center; min-height:44px; }
+    a:focus-visible{ outline:2px solid currentColor; outline-offset:3px; }
+    @media (prefers-color-scheme: light){
+      .btn{ border-color:rgba(0,0,0,0.35); background:rgba(255,255,255,0.6); }
+      .btn.primary{ border-color:rgba(3,105,161,0.6); }
+      .tag{ border-color:rgba(0,0,0,0.18); }
+      .top{ background:rgba(250,250,250,0.85); border-bottom-color:var(--border); }
+    }
+    @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+    @media (max-width: 420px){
+      .top{ position:static; }
+      section[id], article[id]{ scroll-margin-top:16px; }
+      .hero::after{ opacity:0.5; }
+      .btn{ width:100%; justify-content:center; }
+      nav{ width:100%; }
+      .navlink{ flex: 1 1 auto; text-align:center; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#projects">Skip to projects</a>
+  <div class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top">
+        <span class="badge" aria-hidden="true"></span>
+        <span>matsta.at</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a class="navlink" href="#projects">Projects</a>
+        <a class="navlink" href="#values">About</a>
+        <a class="navlink" href="#contact">Contact</a>
+        <a class="navlink" href="/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>Matthias Stadlinger</h1>
+      <p class="tagline">
+        I study Computer Science and Business Informatics at TU Wien in Vienna and use AI tools to turn my own ideas into
+        web applications, such as <a href="#depotanalyzer">DepotAnalyzer</a> for investment portfolios. With Night Desk, our team of two
+        won the Mazed Challenge at the Grok Build Hackathon Vienna.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">↓ View projects</a>
+        <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/matthias-stadlinger-8b1aba230/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn" href="/CV_Matthias_Stadlinger.pdf" target="_blank">CV (PDF)</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main>
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="project-grid">
+        <article class="card featured">
+          <h3>Night Desk – AI emergency line for property managers</h3>
+          <p class="meta">December 2026 · <a href="https://www.cursoraustria.com/results" target="_blank" rel="noreferrer">Winner of the Mazed Challenge, Grok Build Hackathon Vienna</a> · Team Taschler Labs</p>
+          <ul class="bullets">
+            <li>An AI agent takes tenants’ emergency video calls at night, identifies the damage through the camera and phones the plumber. In the morning, the property manager only has to approve the prepared paperwork.</li>
+            <li><strong>My contribution:</strong> Demo, testing and networking in a team of two. The prototype was developed by Nikolas Taschler. The demo uses sample data.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">AI Agents</span><span class="tag">Voice</span><span class="tag">Video</span><span class="tag">Node.js</span><span class="tag">Hackathon</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://nightdesk.taschler.net" target="_blank" rel="noreferrer" aria-label="Website &amp; Demo: Night Desk">Website &amp; Demo</a>
+            <a class="btn" href="https://github.com/taschlerlabs/night-desk" target="_blank" rel="noreferrer" aria-label="Code on GitHub: Night Desk">Code on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card" id="edelbrand">
+          <h3>Stadlinger Edelbrände – Online shop for the family business</h3>
+          <p class="meta">December 2026 · Online shop · in use</p>
+          <ul class="bullets">
+            <li>Order fruit brandies from the family orchard online, individually or as gift sets. Orders and confirmations are sent automatically by email, and customers pay by bank transfer.</li>
+            <li><strong>My contribution:</strong> Built the shop for my family using AI tools. Python generates the website, while JavaScript handles the basket and orders.</li>
+            <li>The server recalculates every price, and the shop needs no database.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Cloudflare</span><span class="tag">E-Commerce</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://stadlinger-edelbrand.at/" target="_blank" rel="noreferrer" aria-label="Visit shop: Stadlinger Edelbrände (in German)">Visit shop (German)</a>
+          </div>
+        </article>
+
+        <article class="card" id="depotanalyzer">
+          <h3>DepotAnalyzer – See what is inside your portfolio</h3>
+          <p class="meta">June 2026 · Web app · Financial data</p>
+          <ul class="bullets">
+            <li>Import a portfolio file to see which stocks your ETFs hold, where funds overlap and how your money is spread across regions and sectors.</li>
+            <li><strong>My contribution:</strong> Personal project built in JavaScript using AI tools: file import, ETF overlap analysis and Monte Carlo simulation.</li>
+            <li>The portfolio file is processed only in the browser, with no sign-up.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">Chart.js</span><span class="tag">Finance</span><span class="tag">Privacy</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://mattstad.github.io/DepotAnalyzer/" target="_blank" rel="noreferrer" aria-label="Live Demo: DepotAnalyzer">Live Demo</a>
+            <a class="btn" href="https://github.com/MattStad/DepotAnalyzer" target="_blank" rel="noreferrer" aria-label="Code on GitHub: DepotAnalyzer">Code on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Daily Recap – Keep track of your habits</h3>
+          <p class="meta">February 2026 · Installable mobile app</p>
+          <ul class="bullets">
+            <li>Take a few seconds each day to record which habits you kept, and follow your progress through streaks and statistics. Works offline, and the data stays on your device.</li>
+            <li><strong>My contribution:</strong> Personal project built in React and TypeScript using AI tools.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Offline-first</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://daily-recap-app-9380c071.vercel.app" target="_blank" rel="noreferrer" aria-label="Open app: Daily Recap">Open app</a>
+            <a class="btn" href="https://github.com/MattStad/DailyRecap" target="_blank" rel="noreferrer" aria-label="Code on GitHub: Daily Recap">Code on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>SkyHacker – How fast can a password be cracked?</h3>
+          <p class="meta">December 2025 – January 2026 · Web app</p>
+          <ul class="bullets">
+            <li>Estimates how long a brute-force attack would take, based on character set, password length and computing power. Everything runs in the browser.</li>
+            <li><strong>My contribution:</strong> Calculation of the cracking time. Team project.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Security</span><span class="tag">JavaScript</span><span class="tag">Modelling</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="https://swaglix05.github.io/skyhacker/" target="_blank" rel="noreferrer" aria-label="Live Demo: SkyHacker">Live Demo</a>
+            <a class="btn" href="https://github.com/Swaglix05/skyhacker" target="_blank" rel="noreferrer" aria-label="Code on GitHub: SkyHacker">Code on GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Kobayashi Maru – IT security training lab (diploma thesis)</h3>
+          <p class="meta">2023–2024 · HTL Rennweg (technical college, Vienna)</p>
+          <ul class="bullets">
+            <li>Hands-on exercises from several areas of IT security. Once you solve a challenge, you enter the code you found on the platform to earn points.</li>
+            <li><strong>My contribution:</strong> Exercises on VLAN hopping, steganography, man-in-the-middle, BGP hijacking and pass-the-hash. Team of four.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Networking</span><span class="tag">Security</span><span class="tag">Capture the Flag</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn primary" href="/Kobayashi_Maru_Diplomarbeitsbuch.pdf" target="_blank" rel="noreferrer">Thesis in German (PDF, 7.6 MB)</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="values" class="statement">
+      <h2>About</h2>
+      <p>
+        At HTL Rennweg, I developed security exercises for a shared training lab. Today I combine computing and
+        business in two parallel degree programmes at TU Wien, for example when analysing investment portfolios.
+      </p>
+    </section>
+
+    <section id="contact" class="statement">
+      <h2>Contact</h2>
+      <p>Questions about a project, or interested in working together? I look forward to hearing from you.</p>
+
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn primary" href="mailto:e12428713@student.tuwien.ac.at">e12428713@student.tuwien.ac.at</a>
+        <a class="btn" href="https://github.com/MattStad" target="_blank" rel="noreferrer">github.com/MattStad</a>
+        <a class="btn" href="https://www.linkedin.com/in/matthias-stadlinger-8b1aba230/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year">2026</span> Matthias Stadlinger</div>
+      <a href="#top">↑ Back to top</a>
+    </footer>
+  </div>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
